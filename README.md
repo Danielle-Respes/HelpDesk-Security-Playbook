@@ -1,61 +1,82 @@
-# Danielle Respes
+<h1 align="center">Help Desk Security Playbook</h1>
 
-![Focus](https://img.shields.io/badge/Focus-Alert%20Triage%20%26%20Identity%20Response-0e5a8a)
-![Tools](https://img.shields.io/badge/Tools-Sentinel%20%7C%20KQL%20%7C%20Defender%20%7C%20Entra%20ID-6f42c1)
-![Security+](https://img.shields.io/badge/CompTIA%20Security%2B-Expected%20Nov%202026-2ea44f)
+<p align="center">
+  <em>Sanitized alert triage workflows, endpoint discovery steps, and escalation boundaries bridging IT support and SecOps.</em>
 
-Applying endpoint and identity investigation with Microsoft Defender, Microsoft Sentinel, Entra ID, and KQL to triage alerts, separate real threats from false positives, and respond to compromised accounts.
+</p>
 
-> [!NOTE]
-> Learning KQL and Defender is not required by my current role. I do this work on my own to build deeper cybersecurity skills beyond help desk responsibilities.
+<p align="center">
+  <img src="https://img.shields.io/badge/Defender_XDR-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Defender XDR" />
+  <img src="https://img.shields.io/badge/Adlumin_SOAR%2FMDR-2B2B2B?style=flat-square" alt="Adlumin SOAR/MDR" />
+  <img src="https://img.shields.io/badge/FortiGate-EE3124?style=flat-square" alt="FortiGate" />
+  <img src="https://img.shields.io/badge/Microsoft_Intune-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Microsoft Intune" />
+  <img src="https://img.shields.io/badge/Snipe--IT-00A4EF?style=flat-square" alt="Snipe-IT" />
+  <img src="https://img.shields.io/badge/KQL-5C2D91?style=flat-square" alt="KQL" />
+</p>
 
-## Triage Process
+> **Privacy Note:** All workflows, examples, and KQL templates in this repository are sanitized for learning and portfolio sharing—no internal district data, hostnames, or user details are included.
 
-```mermaid
-flowchart TD
-    A["1. Intake<br/>Alert source, severity, identity, device"]:::step --> B["2. Context Checks<br/>Sign-in location, MFA, device OS, password history"]:::step
-    B --> C{"3. False Positive?<br/>Installer, VPN, travel"}:::decision
-    C -->|Yes| F["Document as benign"]:::done
-    C -->|No| D{"4. Containment Needed?"}:::decision
-    D -->|Suspicious sign-in| E["Reset password<br/>Enforce MFA"]:::action
-    D -->|Evidence of compromise| G["Isolate endpoint<br/>Reimage with IT approval<br/>Escalate to supervisor"]:::action
-    E --> H["5. Investigate<br/>Sentinel timeline with KQL"]:::step
-    G --> H
-    H --> I["6. Document<br/>Timeline, actions, outcome, follow-up"]:::step
-    I --> J["7. Lessons Learned<br/>Detection or policy recommendations"]:::done
+---
 
-    classDef step fill:#e6f1f8,stroke:#0e5a8a,color:#0f172a
-    classDef decision fill:#fef3c7,stroke:#d97706,color:#0f172a
-    classDef action fill:#fee2e2,stroke:#b91c1c,color:#0f172a
-    classDef done fill:#dcfce7,stroke:#16a34a,color:#0f172a
-```
+## Visual Workflow Overview
 
-Account disables and reimaging require supervisor or IT leadership approval. A disabled account stays locked until staff reactivate it.
+<p align="center">
+    <img width="2688" height="1512" alt="Gemini_Generated_Image_ldh9asldh9asldh9" src="https://github.com/user-attachments/assets/6cc34eb0-d211-4ae1-84ea-6541982444d6" />
+</p>
 
-## Core Tools
+---
 
-Microsoft Sentinel · KQL · Defender for Endpoint · Defender XDR · Entra ID · Microsoft 365 · Intune · MITRE ATT&CK · NIST 800-61
+## Core Playbooks at a Glance
 
-## Skills
+| Workflow | Trigger | Key Tools | Outcome |
+| :--- | :--- | :--- | :--- |
+| **Alert & Phishing Triage** | Malware alert, phishing report, or spoofing | Defender XDR · Adlumin · Exchange Message Trace · VirusTotal | Documented KQL evidence, timeline, and escalation recommendation |
+| **Identity & Lockout Review** | Impossible Travel or suspicious sign-in | Entra ID · Google Admin · MFA Status | Separate VPN/travel noise from unauthorized access; reset/lock recommendations |
+| **Isolated Endpoint Discovery** | Isolated PC with missing/wrong physical label | Defender / Adlumin / Intune · FortiGate (read-only) · Snipe-IT | MAC/IP traced to physical room, recovered, renamed, and relabeled |
+| **Proactive Asset Reconciliation** | Classroom-by-classroom student device audit | Snipe-IT · Google Admin · Physical Labels | Damaged devices return to the right student; faster alert attribution |
 
-- Alert triage and false-positive analysis
-- KQL queries across Defender and Entra sign-in and endpoint data
-- Identity response: password reset, MFA enforcement, sign-in risk review
-- Endpoint containment and reimaging with IT leadership
-- Clear documentation for supervisors and account owners
-- Collaboration with IT leadership and senior staff on containment, reimaging, and user communication decisions
+---
 
+## Step-by-Step Details (Click to Expand)
 
+<details>
+<summary><strong>1. Incident Response Endpoint Discovery (34 Isolated, Mislabeled Desktops)</strong></summary>
 
-## Lab Work
+Used when security alerts isolate endpoints in a building where physical labels and system records do not match:
 
+| Step | Action | Tool |
+| :---: | :--- | :--- |
+| **1** | Pull the alert's **MAC address** and **IP address** | Defender / Adlumin / Intune |
+| **2** | Cross-reference MAC/IP to narrow down the switch port, VLAN, or room | FortiGate (read-only lookup) |
+| **3** | Physically locate the isolated machine and verify the current sticker and serial number | On-site Check |
+| **4** | Rename the endpoint, update name/location records, and apply a new physical sticker | Microsoft Intune · Snipe-IT |
 
-| Project | Summary |
-|---|---|
-| [Northpeak Descent Cross-Platform Intrusion Investigation](https://github.com/Danielle-Respes/Northpeak-Descent-Cross-Platform-Intrusion-Sentinel-KQL-2026) | Lab investigation across Windows and Linux telemetry in Defender for Endpoint and Sentinel, using KQL to reconstruct the intrusion sequence and separate real logon activity from noise. |
-| [Copilot Prompt-Injection Threat Hunt (EchoLeak)](https://github.com/Danielle-Respes/Threat-Hunt-EchoLeak-Copilot-Prompt-Injection-Sentinel-KQL-Oct-2026) | Simulated M365 Copilot data. Traced an attack path and exfiltration channel in Sentinel, and documented log gaps. |
-| [Vulnerability Management Program](https://github.com/Danielle-Respes/Vulnerability-Management) | Tenable scanning in Azure VMs, CVSS prioritization, and a mock Change Advisory Board review. |
+</details>
 
-## Contact
+<details>
+<summary><strong>2. Proactive Student Asset Reconciliation</strong></summary>
 
-github.com/Danielle-Respes
+| Step | Action | Purpose |
+| :---: | :--- | :--- |
+| **1** | Verify each Chromebook or laptop matches **Snipe-IT** (asset #, serial #, student name) | Keeps inventory audit-ready |
+| **2** | Apply clear, updated physical labels | Ensures damaged devices return to the right student |
+| **3** | Sit down with students after isolations from **Impossible Travel** or unapproved game software containing malware | Connects technical security alerts to real-world user awareness |
+
+</details>
+
+<details>
+<summary><strong>3. Escalation & Approval Boundaries</strong></summary>
+
+* **IT Leadership / Supervisor Approval Required:** Disabling user accounts, initiating remote wipes/reimaging, or modifying tenant-wide policies.
+* **Disabled Account Rule:** A disabled account remains locked until IT leadership or authorized staff formally reactivate it.
+* **My Role:** Gather log evidence, document KQL queries and timelines, verify physical hardware, and hand off clean, actionable recommendations.
+
+</details>
+
+---
+
+---
+
+<p align="center">
+  <a href="https://github.com/Danielle-Respes">← Back to Danielle Respes's Main GitHub Profile</a>
+</p>
