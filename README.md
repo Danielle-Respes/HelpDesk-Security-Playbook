@@ -1,7 +1,7 @@
 <h1 align="center">Help Desk Security Playbook</h1>
 
 <p align="center">
-  <em>From help desk support to endpoint recovery, proactive threat hunting and AI-assisted security reporting.</em>
+  <em>IT support, endpoint recovery and security investigations with AI-powered IT intelligence.</em>
 
 </p>
 
@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/Defender_XDR-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Defender XDR" />
   <img src="https://img.shields.io/badge/Adlumin_SOAR%2FMDR-2B2B2B?style=flat-square" alt="Adlumin SOAR/MDR" />
   <img src="https://img.shields.io/badge/FortiGate-EE3124?style=flat-square" alt="FortiGate" />
+  <img src="https://img.shields.io/badge/IT_Intelligence_Hub-AI_Powered-6741D9?style=flat-square" alt="IT Intelligence Hub · AI-powered" />
+  <img src="https://img.shields.io/badge/SherpaDesk-146C94?style=flat-square" alt="SherpaDesk" />
   <img src="https://img.shields.io/badge/Microsoft_Intune-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Microsoft Intune" />
   <img src="https://img.shields.io/badge/Snipe--IT-00A4EF?style=flat-square" alt="Snipe-IT" />
   <img src="https://img.shields.io/badge/KQL-5C2D91?style=flat-square" alt="KQL" />
@@ -18,9 +20,20 @@
 
 I apply what I learn in cyber range exercises to authorized investigations at work. This playbook documents how I check alerts against endpoint evidence, support recovery and share findings with IT leadership.
 
-**IT Intelligence Hub contributor** · I use our district’s AI-assisted collaboration platform to share findings from Defender investigations and check how the Hub summarizes the evidence. Two of my contributions were used in published internal security reports.
+## IT Intelligence Hub — AI-Powered IT Support & Security Intelligence Platform
 
-**How I use AI** — I used AI to help develop and run KQL queries, interpret results and draw conclusions in the December investigations. My next goal is to explain my own interpretation of the evidence before asking AI to review it.
+I use the Hub alongside **SherpaDesk** for ticket management and **Microsoft Intune** for endpoint management. The Hub uses AI to connect individual support requests with recurring issues across schools, past fixes and security activity.
+
+| Hub feature | What it helps the IT team do |
+| :--- | :--- |
+| **Team Command Center** | Group related tickets, spot recurring problems and connect technicians working on similar cases. |
+| **Instant Ticket Solver** | Suggest troubleshooting steps using past SherpaDesk cases and approved documentation. Technicians can check the sources before applying a fix. |
+| **KnowledgeVault** | Find approved procedures and verified fixes that give the AI district-specific context. |
+| **Security Intelligence** | Summarize alert patterns, connect security events with recovery work and flag questions that need more evidence. |
+
+**My role** — I contribute findings from Microsoft Defender Advanced Hunting and review how the Hub uses them. Two contributions informed published internal reports. For example, the Hub treated browser sync activity as a lead and left the extension’s installation method open.
+
+**Separate AI assistance with KQL** — I used AI to help develop and run KQL queries, interpret results and draw conclusions in the December investigations. My next goal is to explain my own interpretation of the evidence before asking AI to review it.
 
 > **Privacy Note:** All workflows, examples, and KQL templates in this repository are sanitized for learning and portfolio sharing—no internal district data, hostnames, or user details are included.
 
@@ -107,7 +120,7 @@ I also investigated browser notification scareware, reviewed digital signatures 
 </details>
 
 <details>
-<summary><strong>5. IT Intelligence Hub · AI-Assisted Security Reporting · December 2026</strong></summary>
+<summary><strong>5. IT Intelligence Hub · Reviewing AI-Generated Reports · December 2026</strong></summary>
 
 I use **Security Intelligence → Contribute** in the IT Intelligence Hub to share findings from my workplace investigations. On December 18, 2026, I submitted two analyses covering browser scareware, asset identification and a browser extension alert. I reviewed the Hub’s follow-up notes to see which observations it used, which it could corroborate and which remained open questions.
 
