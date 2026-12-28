@@ -18,6 +18,8 @@
 
 I apply what I learn in cyber range exercises to authorized investigations at work. This playbook documents how I check alerts against endpoint evidence, support recovery and share findings with IT leadership.
 
+**IT Intelligence Hub contributor** · I use our district’s AI-assisted collaboration platform to share findings from Defender investigations and check how the Hub summarizes the evidence. Two of my contributions were used in published internal security reports.
+
 **How I use AI** — I used AI to help develop and run KQL queries, interpret results and draw conclusions in the December investigations. My next goal is to explain my own interpretation of the evidence before asking AI to review it.
 
 > **Privacy Note:** All workflows, examples, and KQL templates in this repository are sanitized for learning and portfolio sharing—no internal district data, hostnames, or user details are included.
@@ -40,13 +42,14 @@ I apply what I learn in cyber range exercises to authorized investigations at wo
 | Asset management | Reconcile physical labels and inventory records as part of an ongoing project covering 2,000+ devices. |
 | Security triage | Review Adlumin and Microsoft Defender alerts and escalate findings to IT leadership. |
 | Proactive threat hunting | Use Defender Advanced Hunting and KQL to check which devices share evidence of the same browser extension. |
-| Security reporting | Contributed two analyses used in published internal security intelligence. |
+| IT Intelligence Hub | Submit technical observations and corrections, then compare published summaries with the original evidence. |
 | AI assurance practice | Compare AI-generated summaries with source evidence and flag differences that need follow-up. |
 
 ## Core Playbooks at a Glance
 
 | Workflow | Trigger | Key Tools | Outcome |
 | :--- | :--- | :--- | :--- |
+| **IT Intelligence Hub contributions** | A finding or correction that could help other technicians | IT Intelligence Hub · Defender XDR · KQL | Shared observations and reviewed how the Hub used them in internal reports |
 | **Alert & Phishing Triage** | Malware alert, phishing report, or spoofing | Defender XDR · Adlumin · Exchange Message Trace · VirusTotal | Documented KQL evidence, timeline, and escalation recommendation |
 | **Identity & Lockout Review** | Impossible Travel or suspicious sign-in | Entra ID · Google Admin · MFA Status | Separate VPN/travel noise from unauthorized access; reset/lock recommendations |
 | **Isolated Endpoint Discovery** | Isolated PC with missing/wrong physical label | Defender / Adlumin / Intune · FortiGate (read-only) · Snipe-IT | MAC/IP traced to physical room, recovered, renamed, and relabeled |
@@ -104,9 +107,9 @@ I also investigated browser notification scareware, reviewed digital signatures 
 </details>
 
 <details>
-<summary><strong>5. AI-Assisted Security Intelligence · December 2026</strong></summary>
+<summary><strong>5. IT Intelligence Hub · AI-Assisted Security Reporting · December 2026</strong></summary>
 
-I voluntarily submitted two technical analyses that an internal AI-assisted platform used in published security reports. I reviewed how the reports represented my observations.
+I use **Security Intelligence → Contribute** in the IT Intelligence Hub to share findings from my workplace investigations. On December 18, 2026, I submitted two analyses covering browser scareware, asset identification and a browser extension alert. I reviewed the Hub’s follow-up notes to see which observations it used, which it could corroborate and which remained open questions.
 
 | Observation | How the reports used it |
 | :--- | :--- |
