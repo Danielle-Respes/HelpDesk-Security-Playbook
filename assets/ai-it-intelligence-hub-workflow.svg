@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Arial, Liberation Sans, sans-serif">
+<title>Help desk security workflow with the AI IT Intelligence Hub</title>
+<rect width="1200" height="630" rx="24" fill="#0c1629"/>
+<text x="40" y="59" font-size="34" font-weight="bold" fill="#ffffff">From first report to shared findings</text>
+<text x="1158" y="54" text-anchor="end" font-size="17" letter-spacing="2" font-weight="bold" fill="#64ded5">HELP DESK  /  SECURITY</text>
+<g transform="translate(36 96)">
+<rect width="340" height="218" rx="18" fill="#162740" stroke="#34506d" stroke-width="2"/>
+<path transform="translate(291 20)" d="M1 1h24v18H1z M6 7h14M6 13h8" fill="none" stroke="#64ded5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="38" fill="#64ded5" font-size="16" font-weight="bold" letter-spacing="1.4">01  /  TRIAGE</text>
+<text x="20" y="81" fill="#fff" font-size="26" font-weight="bold">Review the report</text>
+<g font-size="21" fill="#e0e8f7"><text x="20" y="117">Start with a support ticket</text><text x="20" y="145">or a security alert.</text></g>
+<path d="M20 166H320" stroke="#64ded5" opacity=".36"/>
+<text x="20" y="196" font-size="18" fill="#64ded5">SherpaDesk · Adlumin</text></g>
+<g transform="translate(430 96)">
+<rect width="340" height="218" rx="18" fill="#33265e" stroke="#ad8af8" stroke-width="2"/>
+<path transform="translate(291 20)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="none" stroke="#d0bcff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="38" fill="#d0bcff" font-size="16" font-weight="bold" letter-spacing="1.4">02  /  FIND PATTERNS</text>
+<text x="20" y="81" fill="#fff" font-size="26" font-weight="bold">AI IT Intelligence Hub</text>
+<g font-size="21" fill="#e0e8f7"><text x="20" y="117">Find related tickets, past</text><text x="20" y="145">fixes and recurring issues.</text></g>
+<path d="M20 166H320" stroke="#d0bcff" opacity=".36"/>
+<text x="20" y="196" font-size="18" fill="#d0bcff">Command Center · Ticket Solver</text></g>
+<g transform="translate(824 96)">
+<rect width="340" height="218" rx="18" fill="#162740" stroke="#34506d" stroke-width="2"/>
+<path transform="translate(291 20)" d="M17 17l7 7M20 10a10 10 0 1 1-20 0a10 10 0 1 1 20 0" fill="none" stroke="#64ded5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="38" fill="#64ded5" font-size="16" font-weight="bold" letter-spacing="1.4">03  /  INVESTIGATE</text>
+<text x="20" y="81" fill="#fff" font-size="26" font-weight="bold">Check the evidence</text>
+<g font-size="21" fill="#e0e8f7"><text x="20" y="117">Compare the AI summary</text><text x="20" y="145">with logs and device records.</text></g>
+<path d="M20 166H320" stroke="#64ded5" opacity=".36"/>
+<text x="20" y="196" font-size="18" fill="#64ded5">Defender XDR · KQL · Snipe-IT</text></g>
+<g transform="translate(824 374)">
+<rect width="340" height="218" rx="18" fill="#162740" stroke="#34506d" stroke-width="2"/>
+<path transform="translate(291 20)" d="M1 22V2h22v15H7z M6 7h12M6 12h8" fill="none" stroke="#64ded5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="38" fill="#64ded5" font-size="16" font-weight="bold" letter-spacing="1.4">04  /  ESCALATE</text>
+<text x="20" y="81" fill="#fff" font-size="26" font-weight="bold">Brief IT leadership</text>
+<g font-size="21" fill="#e0e8f7"><text x="20" y="117">Report findings and gaps.</text><text x="20" y="145">Get approval before a wipe.</text></g>
+<path d="M20 166H320" stroke="#64ded5" opacity=".36"/>
+<text x="20" y="196" font-size="18" fill="#64ded5">Ticket notes · Timeline</text></g>
+<g transform="translate(430 374)">
+<rect width="340" height="218" rx="18" fill="#162740" stroke="#34506d" stroke-width="2"/>
+<path transform="translate(291 20)" d="M0 1h24v17H0zM12 18v5M6 23h12M7 9l4 4 6-7" fill="none" stroke="#64ded5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="38" fill="#64ded5" font-size="16" font-weight="bold" letter-spacing="1.4">05  /  RECOVER</text>
+<text x="20" y="81" fill="#fff" font-size="26" font-weight="bold">Verify recovery</text>
+<g font-size="21" fill="#e0e8f7"><text x="20" y="117">For approved rebuilds, check</text><text x="20" y="145">enrollment, apps and access.</text></g>
+<path d="M20 166H320" stroke="#64ded5" opacity=".36"/>
+<text x="20" y="196" font-size="18" fill="#64ded5">Intune · Snipe-IT</text></g>
+<g transform="translate(36 374)">
+<rect width="340" height="218" rx="18" fill="#33265e" stroke="#ad8af8" stroke-width="2"/>
+<path transform="translate(291 20)" d="M2 13v10h20V13M12 16V1M5 8l7-7 7 7" fill="none" stroke="#d0bcff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="38" fill="#d0bcff" font-size="16" font-weight="bold" letter-spacing="1.4">06  /  CONTRIBUTE</text>
+<text x="20" y="81" fill="#fff" font-size="26" font-weight="bold">AI IT Intelligence Hub</text>
+<g font-size="21" fill="#e0e8f7"><text x="20" y="117">Share findings and review</text><text x="20" y="145">how reports use them.</text></g>
+<path d="M20 166H320" stroke="#d0bcff" opacity=".36"/>
+<text x="20" y="196" font-size="18" fill="#d0bcff">Security Intelligence · Contribute</text></g><path d="M386 205h33m-10-10 10 10-10 10 M780 205h33m-10-10 10 10-10 10 M994 325v37m-10-10 10 10 10-10 M814 483h-33m10-10-10 10 10 10 M420 483h-33m10-10-10 10 10 10" stroke="#9fb5d1" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
