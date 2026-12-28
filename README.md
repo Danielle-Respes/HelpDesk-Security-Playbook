@@ -1,7 +1,7 @@
 <h1 align="center">Help Desk Security Playbook</h1>
 
 <p align="center">
-  <em>Sanitized alert triage workflows, endpoint discovery steps, and escalation boundaries bridging IT support and SecOps.</em>
+  <em>From help desk support to endpoint recovery, proactive threat hunting and AI-assisted security reporting.</em>
 
 </p>
 
@@ -14,6 +14,12 @@
   <img src="https://img.shields.io/badge/KQL-5C2D91?style=flat-square" alt="KQL" />
 </p>
 
+**IT support since November 2022 · Updated December 28, 2026**
+
+I apply what I learn in cyber range exercises to authorized investigations at work. This playbook documents how I check alerts against endpoint evidence, support recovery and share findings with IT leadership.
+
+**How I use AI** — I used AI to help develop and run KQL queries, interpret results and draw conclusions in the December investigations. My next goal is to explain my own interpretation of the evidence before asking AI to review it.
+
 > **Privacy Note:** All workflows, examples, and KQL templates in this repository are sanitized for learning and portfolio sharing—no internal district data, hostnames, or user details are included.
 
 ---
@@ -21,10 +27,21 @@
 ## Visual Workflow Overview
 
 <p align="center">
-    <img width="2688" height="1512" alt="Gemini_Generated_Image_ldh9asldh9asldh9" src="https://github.com/user-attachments/assets/6cc34eb0-d211-4ae1-84ea-6541982444d6" />
+    <img width="2688" height="1512" alt="Help desk security triage and endpoint recovery workflow" src="https://github.com/user-attachments/assets/6cc34eb0-d211-4ae1-84ea-6541982444d6" />
 </p>
 
 ---
+
+## Professional progression
+
+| Area | What I practice at work |
+| :--- | :--- |
+| Endpoint support | Recover Windows devices and verify that classroom software and peripherals work again. |
+| Asset management | Reconcile physical labels and inventory records as part of an ongoing project covering 2,000+ devices. |
+| Security triage | Review Adlumin and Microsoft Defender alerts and escalate findings to IT leadership. |
+| Proactive threat hunting | Use Defender Advanced Hunting and KQL to check which devices share evidence of the same browser extension. |
+| Security reporting | Contributed two analyses used in published internal security intelligence. |
+| AI assurance practice | Compare AI-generated summaries with source evidence and flag differences that need follow-up. |
 
 ## Core Playbooks at a Glance
 
@@ -73,7 +90,54 @@ Used when security alerts isolate endpoints in a building where physical labels 
 
 </details>
 
----
+<details>
+<summary><strong>4. Proactive Threat Hunting · December 2026</strong></summary>
+
+**Question:** Did the devices in an MDR report all show evidence of the same browser extension?
+
+I used Microsoft Defender Advanced Hunting to compare the extension ID with file paths and antivirus detections. Some devices matched a common JavaScript filename but had no matching extension-specific evidence in the period I reviewed. I kept those devices separate from the confirmed detections.
+
+I also investigated browser notification scareware, reviewed digital signatures and checked network activity. I found no evidence linking those pop-ups to the extension alert.
+
+**What I learned** — A filename alone can overstate the scope of an incident. A detection also leaves separate questions about execution, data collection and whether cleanup succeeded. I documented remediation exceptions for follow-up.
+
+</details>
+
+<details>
+<summary><strong>5. AI-Assisted Security Intelligence · December 2026</strong></summary>
+
+I voluntarily submitted two technical analyses that an internal AI-assisted platform used in published security reports. I reviewed how the reports represented my observations.
+
+| Observation | How the reports used it |
+| :--- | :--- |
+| Physical labels and management records disagreed. | A support ticket corroborated the discrepancy. The reports used it as recovery guidance. |
+| Browser profile settings showed sync activity. | The reports treated sync as a lead. The available records did not establish how the extension arrived or whether it returned after recovery. |
+| My Defender counts differed from the platform’s totals. | The reports kept the figures separate. My next step is to compare time windows, data sources and how each review counts devices. |
+
+**What I learned** — Checking which claims a report supports, qualifies or leaves out helps me explain uncertainty to IT leadership.
+
+</details>
+
+<details>
+<summary><strong>6. IT Asset Management and Lifecycle Analysis · In progress</strong></summary>
+
+I’m standardizing labels and Snipe-IT records for a project covering **2,000+ devices**. I match serial numbers and asset tags, verify laptop assignments and track repeat repairs by device and assigned user.
+
+During endpoint recovery, I found that physical labels and Intune names disagreed. I corrected device names, updated Snipe-IT records and relabeled the lab so technicians could match alerts to the right equipment.
+
+**Next step** — Compare repair history with device age, cost and lease or purchase status to inform replacement planning.
+
+</details>
+
+## KQL investigation guide
+
+| Question | Defender Advanced Hunting table |
+| :--- | :--- |
+| Which file paths contain the extension ID? | `DeviceFileEvents` |
+| Which process contacted a reported domain? | `DeviceNetworkEvents` |
+| Did a browser launch an unexpected script or shell? | `DeviceProcessEvents` |
+| What signing information is available for a file hash? | `DeviceFileCertificateInfo` |
+| Which antivirus detections and remediation outcomes were recorded? | `DeviceEvents` |
 
 ---
 
