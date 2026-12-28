@@ -1,167 +1,101 @@
 <h1 align="center">Help Desk Security Playbook</h1>
 
-<p align="center">
-  <em>IT support, endpoint recovery and security investigations with the AI IT Intelligence Hub.</em>
-
-</p>
+<p align="center"><strong>IT support since 2022 · CompTIA Security+ · Cybersecurity student</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Defender_XDR-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Defender XDR" />
-  <img src="https://img.shields.io/badge/Adlumin_SOAR%2FMDR-2B2B2B?style=flat-square" alt="Adlumin SOAR/MDR" />
-  <img src="https://img.shields.io/badge/FortiGate-EE3124?style=flat-square" alt="FortiGate" />
-  <img src="https://img.shields.io/badge/AI_IT_Intelligence_Hub-6741D9?style=flat-square" alt="AI IT Intelligence Hub" />
-  <img src="https://img.shields.io/badge/SherpaDesk-146C94?style=flat-square" alt="SherpaDesk" />
-  <img src="https://img.shields.io/badge/Microsoft_Intune-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Microsoft Intune" />
-  <img src="https://img.shields.io/badge/Snipe--IT-00A4EF?style=flat-square" alt="Snipe-IT" />
-  <img src="https://img.shields.io/badge/KQL-5C2D91?style=flat-square" alt="KQL" />
+  <a href="#wi-fi-troubleshooting">FortiGate &amp; Wi-Fi</a> ·
+  <a href="#ai-it-intelligence-hub">AI IT Intelligence Hub</a> ·
+  <a href="#security-and-recovery">Security &amp; recovery</a> ·
+  <a href="#kql-field-notes">KQL field notes</a>
 </p>
 
-**IT support since November 2022 · Updated December 28, 2026**
+My favorite part of help desk work is figuring out what happened **before I got there**. I’m learning to connect what people tell me with what I can see in device records, network events and security alerts.
 
-I apply what I learn in cyber range exercises to authorized investigations at work. This playbook documents how I check alerts against endpoint evidence, support recovery and share findings with IT leadership.
+These are skills I use at work. The diagrams and examples are general illustrations. I’ve left out internal procedures, live records and identifying details.
 
-## Visual Workflow Overview
+## Wi-Fi troubleshooting
 
-![Six-step support workflow from ticket triage through the AI IT Intelligence Hub, evidence review, escalation, recovery and sharing findings](assets/ai-it-intelligence-hub-workflow.svg)
+**“It keeps disconnecting.”** By the time I get there, the laptop is online again. So my first question is usually, *“About what time did it drop?”*
+
+![Illustrative FortiGate workflow. Match the device by MAC and IP, review Wi-Fi events and follow up with the user.](assets/fortigate-wifi-case.svg)
+
+I’ve used **FortiGate** in a read-only role to match devices by MAC and IP address, follow their wireless connections over time and compare reconnect attempts with user reports. I shared the timing and observations with the network team, then checked back with users during normal activity.
+
+**What clicked for me** — A signal reading tells me how the connection looks right now. A timeline helps me show what someone experienced earlier. I can document a connection problem even when the cause is still open.
 
 <details>
-<summary>Original endpoint discovery and recovery workflow</summary>
+<summary><strong>How I’d explain a Wi-Fi finding to a teammate</strong></summary>
 
-<p align="center">
-    <img width="2688" height="1512" alt="Help desk security triage and endpoint recovery workflow" src="https://github.com/user-attachments/assets/6cc34eb0-d211-4ae1-84ea-6541982444d6" />
-</p>
+Here’s a fictional example of the kind of note I’d write.
+
+> The laptop was back online when I arrived. Its wireless log showed repeated attempts to reconnect around the time the user reported a drop. A second device stayed online. I’d like to compare the two connection histories before deciding whether the issue follows the laptop or the location.
+
+The distinction I’m learning to make is between **what the log shows**, **what I suspect** and **what I’d check next**.
 
 </details>
 
 ## AI IT Intelligence Hub
 
-I use the Hub alongside **SherpaDesk** for ticket management and **Microsoft Intune** for endpoint management. The Hub uses AI to connect individual support requests with recurring issues across schools, past fixes and security activity.
+I use the **AI IT Intelligence Hub** alongside **SherpaDesk** and **Microsoft Intune**. SherpaDesk helps me keep track of the support case. Intune helps me check the device. The Hub uses AI to surface related issues, suggest past fixes and summarize security evidence.
 
-| Hub feature | What it helps the IT team do |
-| :--- | :--- |
-| **Team Command Center** | Group related tickets, spot recurring problems and connect technicians working on similar cases. |
-| **Instant Ticket Solver** | Suggest troubleshooting steps using past SherpaDesk cases and approved documentation. Technicians can check the sources before applying a fix. |
-| **KnowledgeVault** | Find approved procedures and verified fixes that give the AI district-specific context. |
-| **Security Intelligence** | Summarize alert patterns, connect security events with recovery work and flag questions that need more evidence. |
+**Two of my contributions informed internal reports.** I also reviewed how the Hub described my findings. One question I keep coming back to is whether the AI preserved the uncertainty in my original notes.
 
-**My role** — I contribute findings from Microsoft Defender Advanced Hunting and review how the Hub uses them. Two contributions informed published internal reports. For example, the Hub treated browser sync activity as a lead and left the extension’s installation method open.
+![Illustrative workflow showing where the AI IT Intelligence Hub helps find related cases and share findings, with evidence review and recovery in between.](assets/ai-it-intelligence-hub-workflow.svg)
 
-**Separate AI assistance with KQL** — I used AI to help develop and run KQL queries, interpret results and draw conclusions in the December investigations. My next goal is to explain my own interpretation of the evidence before asking AI to review it.
+<details>
+<summary><strong>What I look for when reviewing an AI summary</strong></summary>
 
-> **Privacy Note:** All workflows, examples, and KQL templates in this repository are sanitized for learning and portfolio sharing—no internal district data, hostnames, or user details are included.
+| Question | Why I ask |
+| --- | --- |
+| Can I trace the claim to a source? | A suggested explanation still needs supporting evidence. |
+| Are we counting the same thing? | Several alerts can describe a single device. |
+| Did a possibility become a fact in the summary? | I want the next person to know which questions remain open. |
+
+I use the platform and contribute observations. I’m learning how to evaluate its output.
+
+</details>
+
+## Security and recovery
+
+| Work I do | Tools I use | What I’m learning to explain |
+| --- | --- | --- |
+| Review security alerts | Adlumin MDR · Microsoft Defender XDR | What triggered the alert and what still needs investigation |
+| Investigate browser activity | Defender Advanced Hunting · KQL | Why a common filename can make unrelated events look connected |
+| Support endpoint recovery | Microsoft Intune · SherpaDesk | Whether the user can sign in, open the apps they need and get back to work |
+| Reconcile inventory and repair history | Snipe-IT · Intune | How accurate records help identify the right device and spot repeat repairs |
+
+<details>
+<summary><strong>What a browser investigation taught me</strong></summary>
+
+I used Defender Advanced Hunting to compare browser file activity, network connections and process events. I learned to check more than the filename when deciding whether records belong together.
+
+For example, two browser extensions can both contain a file called `content.js`. Comparing the extension identifiers helps me decide whether the files belong to the same extension. Even a matching identifier leaves a separate question about whether the file ran.
+
+**How I used AI** — I used AI to help develop and run KQL queries, interpret results and draw conclusions. I’m practicing writing my own assessment first, then using feedback to check my reasoning.
+
+</details>
+
+<details>
+<summary><strong>How asset management fits into troubleshooting</strong></summary>
+
+I work on an ongoing inventory project covering **2,000+ devices**. I check physical labels against inventory records and track repairs. When equipment comes back more than once, I want to know whether the same component failed again or the device came in for something different.
+
+My next goal is to compare repair patterns with device age and cost. I haven’t measured savings yet.
+
+</details>
+
+## KQL field notes
+
+I’m learning to start with a question before writing a query. Here’s my quick reference for Microsoft Defender Advanced Hunting.
+
+| Question | Table |
+| --- | --- |
+| Which file path did the event reference? | `DeviceFileEvents` |
+| Which process made a connection? | `DeviceNetworkEvents` |
+| What launched the process? | `DeviceProcessEvents` |
+| What signing information is available? | `DeviceFileCertificateInfo` |
+| What security events did the device report? | `DeviceEvents` |
 
 ---
 
-## Professional progression
-
-| Area | What I practice at work |
-| :--- | :--- |
-| Endpoint support | Recover Windows devices and verify that classroom software and peripherals work again. |
-| Asset management | Reconcile physical labels and inventory records as part of an ongoing project covering 2,000+ devices. |
-| Security triage | Review Adlumin and Microsoft Defender alerts and escalate findings to IT leadership. |
-| Proactive threat hunting | Use Defender Advanced Hunting and KQL to check which devices share evidence of the same browser extension. |
-| AI IT Intelligence Hub | Submit technical observations and corrections, then compare published summaries with the original evidence. |
-| AI assurance practice | Compare AI-generated summaries with source evidence and flag differences that need follow-up. |
-
-## Core Playbooks at a Glance
-
-| Workflow | Trigger | Key Tools | Outcome |
-| :--- | :--- | :--- | :--- |
-| **AI IT Intelligence Hub contributions** | A finding or correction that could help other technicians | AI IT Intelligence Hub · Defender XDR · KQL | Shared observations and reviewed how the Hub used them in internal reports |
-| **Alert & Phishing Triage** | Malware alert, phishing report, or spoofing | Defender XDR · Adlumin · Exchange Message Trace · VirusTotal | Documented KQL evidence, timeline, and escalation recommendation |
-| **Identity & Lockout Review** | Impossible Travel or suspicious sign-in | Entra ID · Google Admin · MFA Status | Separate VPN/travel noise from unauthorized access; reset/lock recommendations |
-| **Isolated Endpoint Discovery** | Isolated PC with missing/wrong physical label | Defender / Adlumin / Intune · FortiGate (read-only) · Snipe-IT | MAC/IP traced to physical room, recovered, renamed, and relabeled |
-| **Proactive Asset Reconciliation** | Classroom-by-classroom student device audit | Snipe-IT · Google Admin · Physical Labels | Damaged devices return to the right student; faster alert attribution |
-
----
-
-## Step-by-Step Details (Click to Expand)
-
-<details>
-<summary><strong>1. Incident Response Endpoint Discovery (34 Isolated, Mislabeled Desktops)</strong></summary>
-
-Used when security alerts isolate endpoints in a building where physical labels and system records do not match:
-
-| Step | Action | Tool |
-| :---: | :--- | :--- |
-| **1** | Pull the alert's **MAC address** and **IP address** | Defender / Adlumin / Intune |
-| **2** | Cross-reference MAC/IP to narrow down the switch port, VLAN, or room | FortiGate (read-only lookup) |
-| **3** | Physically locate the isolated machine and verify the current sticker and serial number | On-site Check |
-| **4** | Rename the endpoint, update name/location records, and apply a new physical sticker | Microsoft Intune · Snipe-IT |
-
-</details>
-
-<details>
-<summary><strong>2. Proactive Student Asset Reconciliation</strong></summary>
-
-| Step | Action | Purpose |
-| :---: | :--- | :--- |
-| **1** | Verify each Chromebook or laptop matches **Snipe-IT** (asset #, serial #, student name) | Keeps inventory audit-ready |
-| **2** | Apply clear, updated physical labels | Ensures damaged devices return to the right student |
-| **3** | Sit down with students after isolations from **Impossible Travel** or unapproved game software containing malware | Connects technical security alerts to real-world user awareness |
-
-</details>
-
-<details>
-<summary><strong>3. Escalation & Approval Boundaries</strong></summary>
-
-* **IT Leadership / Supervisor Approval Required:** Disabling user accounts, initiating remote wipes/reimaging, or modifying tenant-wide policies.
-* **Disabled Account Rule:** A disabled account remains locked until IT leadership or authorized staff formally reactivate it.
-* **My Role:** Gather log evidence, document KQL queries and timelines, verify physical hardware, and hand off clean, actionable recommendations.
-
-</details>
-
-<details>
-<summary><strong>4. Proactive Threat Hunting · December 2026</strong></summary>
-
-**Question:** Did the devices in an MDR report all show evidence of the same browser extension?
-
-I used Microsoft Defender Advanced Hunting to compare the extension ID with file paths and antivirus detections. Some devices matched a common JavaScript filename but had no matching extension-specific evidence in the period I reviewed. I kept those devices separate from the confirmed detections.
-
-I also investigated browser notification scareware, reviewed digital signatures and checked network activity. I found no evidence linking those pop-ups to the extension alert.
-
-**What I learned** — A filename alone can overstate the scope of an incident. A detection also leaves separate questions about execution, data collection and whether cleanup succeeded. I documented remediation exceptions for follow-up.
-
-</details>
-
-<details>
-<summary><strong>5. AI IT Intelligence Hub · Reviewing AI-Generated Reports · December 2026</strong></summary>
-
-I use **Security Intelligence → Contribute** in the AI IT Intelligence Hub to share findings from my workplace investigations. On December 18, 2026, I submitted two analyses covering browser scareware, asset identification and a browser extension alert. I reviewed the Hub’s follow-up notes to see which observations it used, which it could corroborate and which remained open questions.
-
-| Observation | How the reports used it |
-| :--- | :--- |
-| Physical labels and management records disagreed. | A support ticket corroborated the discrepancy. The reports used it as recovery guidance. |
-| Browser profile settings showed sync activity. | The reports treated sync as a lead. The available records did not establish how the extension arrived or whether it returned after recovery. |
-| My Defender counts differed from the platform’s totals. | The reports kept the figures separate. My next step is to compare time windows, data sources and how each review counts devices. |
-
-**What I learned** — Checking which claims a report supports, qualifies or leaves out helps me explain uncertainty to IT leadership.
-
-</details>
-
-<details>
-<summary><strong>6. IT Asset Management and Lifecycle Analysis · In progress</strong></summary>
-
-I’m standardizing labels and Snipe-IT records for a project covering **2,000+ devices**. I match serial numbers and asset tags, verify laptop assignments and track repeat repairs by device and assigned user.
-
-During endpoint recovery, I found that physical labels and Intune names disagreed. I corrected device names, updated Snipe-IT records and relabeled the lab so technicians could match alerts to the right equipment.
-
-**Next step** — Compare repair history with device age, cost and lease or purchase status to inform replacement planning.
-
-</details>
-
-## KQL investigation guide
-
-| Question | Defender Advanced Hunting table |
-| :--- | :--- |
-| Which file paths contain the extension ID? | `DeviceFileEvents` |
-| Which process contacted a reported domain? | `DeviceNetworkEvents` |
-| Did a browser launch an unexpected script or shell? | `DeviceProcessEvents` |
-| What signing information is available for a file hash? | `DeviceFileCertificateInfo` |
-| Which antivirus detections and remediation outcomes were recorded? | `DeviceEvents` |
-
----
-
-<p align="center">
-  <a href="https://github.com/Danielle-Respes">← Back to Danielle Respes's Main GitHub Profile</a>
-</p>
+[Back to Danielle’s GitHub profile](https://github.com/Danielle-Respes)
