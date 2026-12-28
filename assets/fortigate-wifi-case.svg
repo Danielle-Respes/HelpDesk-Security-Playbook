@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" width="1120" height="370" font-family="Arial, Liberation Sans, sans-serif">
-<title>One laptop, five reconnect attempts in six seconds</title>
-<desc>A classroom laptop disconnected from access point A. Five attempts had no response recorded. Six seconds after the disconnect it connected to access point B. Both used 2.4 GHz.</desc>
+<title>How I investigate a Wi-Fi drop</title>
+<desc>Illustrative troubleshooting workflow. Match the device, review wireless events, and follow up with the user.</desc>
 <defs><linearGradient id="bg" x2="1" y2="0.55"><stop stop-color="#173453"/><stop offset="1" stop-color="#0b162b"/></linearGradient>
 <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#93c5fd" opacity=".25"/></pattern></defs>
 <rect width="1120" height="370" rx="22" fill="url(#bg)"/>
@@ -14,12 +14,12 @@
 <path d="M-108 105H108L94 116H-94Z" fill="#b4d8fa"/>
 <path d="M-72 55h24l9-22 14 41 12-19H3" stroke="#6ee7da" stroke-width="4"/>
 <path d="M13 55h58" stroke="#ffbb68" stroke-width="5" stroke-dasharray="2 11"/></g>
-<text x="312" y="55" fill="#79e8dc" font-size="17" letter-spacing="2.2" font-weight="bold">FORTIGATE   /   WI-FI EVENT LOG</text>
-<text x="312" y="113" fill="white" font-size="39" font-weight="bold">Five reconnect attempts in six seconds</text>
-<text x="313" y="151" fill="#c5d6ed" font-size="22">One classroom laptop  ·  Two access points  ·  Same 2.4 GHz band</text>
+<text x="312" y="55" fill="#79e8dc" font-size="17" letter-spacing="2.2" font-weight="bold">FORTIGATE   /   NETWORK TROUBLESHOOTING</text>
+<text x="312" y="113" fill="white" font-size="39" font-weight="bold">Where did the Wi-Fi drop?</text>
+<text x="313" y="151" fill="#c5d6ed" font-size="22">How I follow a device from a support ticket to a follow-up</text>
 <path d="M330 213H1028" stroke="#66809f" stroke-width="3"/>
 <circle cx="330" cy="213" r="11" fill="#ff8b84" stroke="#12223a" stroke-width="4"/>
 <circle cx="580" cy="213" r="10" fill="#ffc067" stroke="#12223a" stroke-width="4"/><circle cx="622" cy="213" r="10" fill="#ffc067" stroke="#12223a" stroke-width="4"/><circle cx="664" cy="213" r="10" fill="#ffc067" stroke="#12223a" stroke-width="4"/><circle cx="706" cy="213" r="10" fill="#ffc067" stroke="#12223a" stroke-width="4"/><circle cx="748" cy="213" r="10" fill="#ffc067" stroke="#12223a" stroke-width="4"/>
 <circle cx="1028" cy="213" r="16" fill="#54dfc8"/><path d="M1020 213l6 6 10-12" stroke="#10223c" stroke-width="3" fill="none"/>
-<g text-anchor="start"><text x="313" y="269" fill="#ff9c96" font-weight="bold" font-size="19">DISCONNECT</text><text x="313" y="303" fill="#e4edfc" font-size="22">Access point A</text></g><g text-anchor="middle"><text x="664" y="269" fill="#ffcb84" font-weight="bold" font-size="19">5 ATTEMPTS</text><text x="664" y="303" fill="#e4edfc" font-size="22">No response logged</text></g><g text-anchor="end"><text x="1060" y="269" fill="#79e8dc" font-weight="bold" font-size="19">CONNECTED</text><text x="1060" y="303" fill="#e4edfc" font-size="22">Access point B</text></g>
-<text x="313" y="345" font-size="16" fill="#a7bdd6">Reconstructed event sequence  ·  Anonymized labels  ·  Spacing is illustrative</text></svg>
+<g text-anchor="start"><text x="313" y="269" fill="#ff9c96" font-weight="bold" font-size="19">IDENTIFY</text><text x="313" y="303" fill="#e4edfc" font-size="22">Match MAC and IP</text></g><g text-anchor="middle"><text x="664" y="269" fill="#ffcb84" font-weight="bold" font-size="19">INVESTIGATE</text><text x="664" y="303" fill="#e4edfc" font-size="22">Review Wi-Fi events</text></g><g text-anchor="end"><text x="1060" y="269" fill="#79e8dc" font-weight="bold" font-size="19">FOLLOW UP</text><text x="1060" y="303" fill="#e4edfc" font-size="22">Check with the user</text></g>
+<text x="313" y="345" font-size="16" fill="#a7bdd6">Illustrative workflow  ·  No live device data</text></svg>
