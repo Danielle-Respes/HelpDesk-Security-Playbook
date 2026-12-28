@@ -1,7 +1,7 @@
 <h1 align="center">Help Desk Security Playbook</h1>
 
 <p align="center">
-  <em>IT support, endpoint recovery and security investigations with AI-powered IT intelligence.</em>
+  <em>IT support, endpoint recovery and security investigations with the AI IT Intelligence Hub.</em>
 
 </p>
 
@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Defender_XDR-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Defender XDR" />
   <img src="https://img.shields.io/badge/Adlumin_SOAR%2FMDR-2B2B2B?style=flat-square" alt="Adlumin SOAR/MDR" />
   <img src="https://img.shields.io/badge/FortiGate-EE3124?style=flat-square" alt="FortiGate" />
-  <img src="https://img.shields.io/badge/IT_Intelligence_Hub-AI_Powered-6741D9?style=flat-square" alt="IT Intelligence Hub · AI-powered" />
+  <img src="https://img.shields.io/badge/AI_IT_Intelligence_Hub-6741D9?style=flat-square" alt="AI IT Intelligence Hub" />
   <img src="https://img.shields.io/badge/SherpaDesk-146C94?style=flat-square" alt="SherpaDesk" />
   <img src="https://img.shields.io/badge/Microsoft_Intune-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Microsoft Intune" />
   <img src="https://img.shields.io/badge/Snipe--IT-00A4EF?style=flat-square" alt="Snipe-IT" />
@@ -20,7 +20,20 @@
 
 I apply what I learn in cyber range exercises to authorized investigations at work. This playbook documents how I check alerts against endpoint evidence, support recovery and share findings with IT leadership.
 
-## IT Intelligence Hub — AI-Powered IT Support & Security Intelligence Platform
+## Visual Workflow Overview
+
+![Six-step support workflow from ticket triage through the AI IT Intelligence Hub, evidence review, escalation, recovery and sharing findings](assets/ai-it-intelligence-hub-workflow.svg)
+
+<details>
+<summary>Original endpoint discovery and recovery workflow</summary>
+
+<p align="center">
+    <img width="2688" height="1512" alt="Help desk security triage and endpoint recovery workflow" src="https://github.com/user-attachments/assets/6cc34eb0-d211-4ae1-84ea-6541982444d6" />
+</p>
+
+</details>
+
+## AI IT Intelligence Hub
 
 I use the Hub alongside **SherpaDesk** for ticket management and **Microsoft Intune** for endpoint management. The Hub uses AI to connect individual support requests with recurring issues across schools, past fixes and security activity.
 
@@ -39,14 +52,6 @@ I use the Hub alongside **SherpaDesk** for ticket management and **Microsoft Int
 
 ---
 
-## Visual Workflow Overview
-
-<p align="center">
-    <img width="2688" height="1512" alt="Help desk security triage and endpoint recovery workflow" src="https://github.com/user-attachments/assets/6cc34eb0-d211-4ae1-84ea-6541982444d6" />
-</p>
-
----
-
 ## Professional progression
 
 | Area | What I practice at work |
@@ -55,14 +60,14 @@ I use the Hub alongside **SherpaDesk** for ticket management and **Microsoft Int
 | Asset management | Reconcile physical labels and inventory records as part of an ongoing project covering 2,000+ devices. |
 | Security triage | Review Adlumin and Microsoft Defender alerts and escalate findings to IT leadership. |
 | Proactive threat hunting | Use Defender Advanced Hunting and KQL to check which devices share evidence of the same browser extension. |
-| IT Intelligence Hub | Submit technical observations and corrections, then compare published summaries with the original evidence. |
+| AI IT Intelligence Hub | Submit technical observations and corrections, then compare published summaries with the original evidence. |
 | AI assurance practice | Compare AI-generated summaries with source evidence and flag differences that need follow-up. |
 
 ## Core Playbooks at a Glance
 
 | Workflow | Trigger | Key Tools | Outcome |
 | :--- | :--- | :--- | :--- |
-| **IT Intelligence Hub contributions** | A finding or correction that could help other technicians | IT Intelligence Hub · Defender XDR · KQL | Shared observations and reviewed how the Hub used them in internal reports |
+| **AI IT Intelligence Hub contributions** | A finding or correction that could help other technicians | AI IT Intelligence Hub · Defender XDR · KQL | Shared observations and reviewed how the Hub used them in internal reports |
 | **Alert & Phishing Triage** | Malware alert, phishing report, or spoofing | Defender XDR · Adlumin · Exchange Message Trace · VirusTotal | Documented KQL evidence, timeline, and escalation recommendation |
 | **Identity & Lockout Review** | Impossible Travel or suspicious sign-in | Entra ID · Google Admin · MFA Status | Separate VPN/travel noise from unauthorized access; reset/lock recommendations |
 | **Isolated Endpoint Discovery** | Isolated PC with missing/wrong physical label | Defender / Adlumin / Intune · FortiGate (read-only) · Snipe-IT | MAC/IP traced to physical room, recovered, renamed, and relabeled |
@@ -120,9 +125,9 @@ I also investigated browser notification scareware, reviewed digital signatures 
 </details>
 
 <details>
-<summary><strong>5. IT Intelligence Hub · Reviewing AI-Generated Reports · December 2026</strong></summary>
+<summary><strong>5. AI IT Intelligence Hub · Reviewing AI-Generated Reports · December 2026</strong></summary>
 
-I use **Security Intelligence → Contribute** in the IT Intelligence Hub to share findings from my workplace investigations. On December 18, 2026, I submitted two analyses covering browser scareware, asset identification and a browser extension alert. I reviewed the Hub’s follow-up notes to see which observations it used, which it could corroborate and which remained open questions.
+I use **Security Intelligence → Contribute** in the AI IT Intelligence Hub to share findings from my workplace investigations. On December 18, 2026, I submitted two analyses covering browser scareware, asset identification and a browser extension alert. I reviewed the Hub’s follow-up notes to see which observations it used, which it could corroborate and which remained open questions.
 
 | Observation | How the reports used it |
 | :--- | :--- |
